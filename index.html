@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soundboard Premium</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>Vibes Board</h1>
+        <p>Toca para reproducir el mood perfecto</p>
+      </header>
+      
+      <main>
+        <!-- The grid will be generated via TS -->
+        <div id="soundboard" class="soundboard-grid"></div>
+      </main>
+
+      <!-- Audio Elements container (hidden) -->
+      <div id="audio-container" style="display: none;"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
