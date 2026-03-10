@@ -11,16 +11,28 @@ interface SoundItem {
 // 2. The List of 15 Sound Items
 // Note: We use placeholder images from Unsplash and placeholder audio URLs for demonstration.
 // The user can later replace these assets in the /public/assets/ folder.
-const soundboardData: SoundItem[] = Array.from({ length: 15 }).map((_, i) => {
-  const categories = ['music', 'animal', 'car', 'nature', 'tech', 'meme'];
-  const category = categories[i % categories.length];
-  
+const audioPlaceholders = [
+  'https://actions.google.com/sounds/v1/alarms/beep_short.ogg',
+  'https://actions.google.com/sounds/v1/animals/cat_purr_close.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/pop_reverb.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/slide_whistle.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/slip_and_fall.ogg',
+  'https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg',
+  'https://actions.google.com/sounds/v1/doors/wood_door_open.ogg',
+  'https://actions.google.com/sounds/v1/human_voices/human_snoring.ogg',
+  'https://actions.google.com/sounds/v1/water/bubbles_short.ogg',
+  'https://actions.google.com/sounds/v1/weapons/retro_pew_pew.ogg'
+];
+
+const soundboardData: SoundItem[] = Array.from({ length: 12 }).map((_, i) => {
   return {
     id: `sound-${i + 1}`,
-    name: `Vibe ${i + 1}`,
-    image: `https://source.unsplash.com/random/200x200/?${category}&sig=${i}`, // Random image seeded by i
-    // Temporary audio files from free resources for testing
-    audio: `https://actions.google.com/sounds/v1/alarms/beep_short.ogg` 
+    name: `Sonido ${i + 1}`,
+    // picsum is a reliable placeholder generator
+    image: `https://picsum.photos/seed/${i + 100}/200/200`,
+    audio: audioPlaceholders[i]
   };
 });
 
