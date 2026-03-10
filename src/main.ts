@@ -20,7 +20,7 @@ interface InstrumentData {
 const instruments: InstrumentData[] = [
   {
     name: "Guitarra Eléctrica",
-    image: "/assets/images/guitarra.jpg",
+    image: "/assets/images/guitarra.webp",
     audio: "/assets/audio/guitarra.mp3"
   },
   {
@@ -30,22 +30,22 @@ const instruments: InstrumentData[] = [
   },
   {
     name: "Piano",
-    image: "/assets/images/piano.jpg",
+    image: "/assets/images/piano.avif",
     audio: "/assets/audio/piano.mp3"
   },
   {
     name: "Violín",
-    image: "/assets/images/violin.jpg",
+    image: "/assets/images/violin.webp",
     audio: "/assets/audio/violin.mp3"
   },
   {
     name: "Trompeta",
-    image: "/assets/images/trompeta.jpg",
+    image: "/assets/images/trompeta.jpeg",
     audio: "/assets/audio/trompeta.mp3"
   },
   {
     name: "Saxofón",
-    image: "/assets/images/saxofon.jpg",
+    image: "/assets/images/saxofon.jpeg",
     audio: "/assets/audio/saxofon.mp3"
   },
   {
@@ -60,22 +60,22 @@ const instruments: InstrumentData[] = [
   },
   {
     name: "Sintetizador",
-    image: "/assets/images/sintetizador.jpg",
+    image: "/assets/images/sintetizador.jpeg",
     audio: "/assets/audio/sintetizador.mp3"
   },
   {
     name: "Pandero",
-    image: "/assets/images/pandero.jpg",
+    image: "/assets/images/pandero.jpeg",
     audio: "/assets/audio/pandero.mp3"
   },
   {
     name: "Arpa",
-    image: "/assets/images/arpa.jpg",
+    image: "/assets/images/arpa.jpeg",
     audio: "/assets/audio/arpa.mp3"
   },
   {
     name: "Maracas",
-    image: "/assets/images/maracas.jpg",
+    image: "/assets/images/maracas.webp",
     audio: "/assets/audio/maracas.mp3"
   }
 ];

@@ -1,24 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;600&display=swap');
 
 :root {
-  /* Color World: Deep studio tone */
-  --ink: #0a0a0c;
-  --surface-base: #121216;
-  --surface-elevated: #1c1c22;
-  --surface-hover: #26262d;
+  /* Concept: "The Concert Hall" - Luxury, Dark Academia, Orchestral */
+  --ink: #050508;
+  --surface-base: #0f0c1b;
+  --surface-elevated: #1a1628;
+  --surface-hover: #2a2340;
   
   /* Text Hierarchy */
-  --text-primary: #ededf0;
-  --text-secondary: #a0a0ab;
-  --text-muted: #6b6b76;
+  --text-primary: #fdfbf7;
+  --text-secondary: #cabaa8;
+  --text-muted: #8b7d6f;
   
   /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-emphasis: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(220, 194, 150, 0.08);
+  --border-emphasis: rgba(220, 194, 150, 0.25);
   
   /* Accents */
-  --accent-base: #8b5cf6; /* LED Purple */
-  --accent-glow: rgba(139, 92, 246, 0.4);
+  --accent-gold: #e2b97c; /* Subtle brass/gold */
+  --accent-glow: rgba(226, 185, 124, 0.35);
+  
+  /* Spacing */
+  --space-unit: 8px;
 }
 
 * {
@@ -35,156 +38,186 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  /* Subtle grain for tactile feel */
-  background-image: radial-gradient(circle at top right, var(--surface-elevated), transparent 60%);
+  /* Deep mesh gradient evoking stage lighting and velvet */
+  background-image: 
+    radial-gradient(circle at top right, rgba(42, 35, 64, 0.8), transparent 50%),
+    radial-gradient(circle at bottom left, rgba(20, 15, 30, 0.9), transparent 60%);
+  background-attachment: fixed;
 }
 
 #app {
-  max-width: 1200px;
+  max-width: 1400px; /* Wider for more breathing room */
   margin: 0 auto;
-  padding: 3rem 2rem;
+  padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem);
   width: 100%;
 }
 
 .header {
-  margin-bottom: 4rem;
-  animation: fadeInDown 0.6s ease-out;
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 2rem;
+  margin-bottom: 5rem;
+  animation: fadeInDown 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-align: center;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--accent-gold);
+  margin: 2rem auto 0;
+  opacity: 0.6;
 }
 
 .header h1 {
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+  font-family: 'Cinzel', serif; /* Luxury display font */
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: 2px;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .header p {
-  font-size: 1.1rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
   color: var(--text-secondary);
-  font-weight: 400;
+  font-weight: 300;
+  letter-spacing: 0.5px;
 }
 
 .soundboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2.5rem; /* Generous negative space */
 }
 
 /* 
-  Signature: 
-  Studio pads. Dark cards that light up completely when active, 
-  with perfect image containment. 
+  Signature: The Stage Pad.
+  Refined borders, deep shadows, and an amber spotlight effect on interaction.
 */
 .sound-btn {
   background-color: var(--surface-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: 4px; /* Sharper corners for a sophisticated look */
+  padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
 }
 
+/* Subtle grain overlay for texture */
+.sound-btn::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Spotlight Hover Effect */
 .sound-btn:hover {
   background-color: var(--surface-hover);
   border-color: var(--border-emphasis);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 40px rgba(226, 185, 124, 0.05);
 }
 
 .sound-btn:active {
   transform: translateY(1px);
+  transition: all 0.1s;
 }
 
-/* Active State: The pad lights up */
+/* Playing state: The brass/gold pulse */
 .sound-btn.playing {
   background-color: var(--surface-hover);
-  border-color: var(--accent-base);
-  box-shadow: 0 0 20px var(--accent-glow), inset 0 0 10px var(--accent-glow);
+  border-color: var(--accent-gold);
+  box-shadow: 
+    0 0 20px var(--accent-glow), 
+    inset 0 0 15px var(--accent-glow),
+    0 10px 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
 }
 
 .sound-btn.playing .btn-label {
-  color: var(--accent-base);
+  color: var(--accent-gold);
 }
 
-/* Image Container ensures fit and crop are perfect */
+/* Image framing */
 .icon-container {
-  width: 100px;
-  height: 100px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--surface-base);
-  transition: all 0.3s ease;
-  background-color: var(--surface-base); /* fallback */
+  border: 1px solid var(--border-subtle);
+  background-color: var(--ink);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
 }
 
 .btn-icon {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* This prevents images from squishing or breaking constraints */
+  object-fit: cover;
   display: block;
+  opacity: 0.8;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .sound-btn:hover .icon-container {
-  border-color: var(--border-emphasis);
+  border-color: var(--accent-gold);
+}
+
+.sound-btn:hover .btn-icon {
+  opacity: 1;
+  transform: scale(1.05); /* Gentle zoom */
 }
 
 .sound-btn.playing .icon-container {
-  border-color: var(--accent-base);
-  box-shadow: 0 0 15px var(--accent-glow);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
+
+.sound-btn.playing .btn-icon {
+  opacity: 1;
+  transform: scale(1.08);
 }
 
 .btn-label {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1rem;
+  font-weight: 400;
   color: var(--text-primary);
-  letter-spacing: 0.2px;
-  z-index: 2;
-  transition: color 0.2s;
+  letter-spacing: 1px;
+  z-index: 1;
+  transition: color 0.3s;
+  text-transform: uppercase;
+  text-align: center;
 }
 
-/* Animations */
+/* Orchestral Animations */
 @keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(-20px); letter-spacing: 0px; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: 2px; }
 }
 
 .sound-btn {
-  animation: fadeIn 0.4s ease-out backwards;
-  animation-delay: calc(var(--stagger) * 30ms);
+  /* Drifting upward cascading reveal */
+  animation: floatUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--stagger) * 50ms);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  #app {
-    padding: 2rem 1rem;
-  }
-  .header {
-    margin-bottom: 2rem;
-  }
-  .header h1 {
-    font-size: 2rem;
-  }
-  .soundboard-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 1rem;
-  }
-  .icon-container {
-    width: 80px;
-    height: 80px;
-  }
+@keyframes floatUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
