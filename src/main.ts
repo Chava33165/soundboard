@@ -20,63 +20,63 @@ interface InstrumentData {
 const instruments: InstrumentData[] = [
   {
     name: "Guitarra Eléctrica",
-    image: "https://images.unsplash.com/photo-1516924962500-2b4b3b99ea02?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/alarms/bugle_tune.ogg" // closest available free tone
+    image: "/assets/images/guitarra.jpg",
+    audio: "/assets/audio/guitarra.mp3"
   },
   {
     name: "Batería",
-    image: "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/weapons/retro_pew_pew.ogg" // placeholder percussion-like
+    image: "/assets/images/bateria.jpg",
+    audio: "/assets/audio/bateria.mp3"
   },
   {
     name: "Piano",
-    image: "https://images.unsplash.com/photo-1552422535-c45813c61732?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" // placeholder melodic
+    image: "/assets/images/piano.jpg",
+    audio: "/assets/audio/piano.mp3"
   },
   {
     name: "Violín",
-    image: "https://images.unsplash.com/photo-1612225330812-01a9c6b355ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/cartoon/slide_whistle.ogg" // placeholder high pitch string
+    image: "/assets/images/violin.jpg",
+    audio: "/assets/audio/violin.mp3"
   },
   {
     name: "Trompeta",
-    image: "https://images.unsplash.com/photo-1573871666457-7c7329118fc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/cartoon/cartoon_cowbell.ogg" // placeholder brass-ish
+    image: "/assets/images/trompeta.jpg",
+    audio: "/assets/audio/trompeta.mp3"
   },
   {
     name: "Saxofón",
-    image: "https://images.unsplash.com/photo-1520614830154-1b12b59610ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" // placeholder wind
+    image: "/assets/images/saxofon.jpg",
+    audio: "/assets/audio/saxofon.mp3"
   },
   {
     name: "Flauta",
-    image: "https://images.unsplash.com/photo-1621215456209-4089c2c62c9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/water/bubbles_short.ogg" // placeholder soft wind
+    image: "/assets/images/flauta.jpg",
+    audio: "/assets/audio/flauta.mp3"
   },
   {
     name: "Bajo",
-    image: "https://images.unsplash.com/photo-1550291652-6cb9158d8137?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" // placeholder low string
+    image: "/assets/images/bajo.jpg",
+    audio: "/assets/audio/bajo.mp3"
   },
   {
     name: "Sintetizador",
-    image: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/science_fiction/scifi_hum.ogg" // synth sound
+    image: "/assets/images/sintetizador.jpg",
+    audio: "/assets/audio/sintetizador.mp3"
   },
   {
     name: "Pandero",
-    image: "https://images.unsplash.com/photo-1628189673998-0c64cda2f33c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/cartoon/pop_reverb.ogg" // placeholder pop
+    image: "/assets/images/pandero.jpg",
+    audio: "/assets/audio/pandero.mp3"
   },
   {
     name: "Arpa",
-    image: "https://images.unsplash.com/photo-1601004664805-d14a79663d27?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/human_voices/human_snoring.ogg" // placeholder soft string
+    image: "/assets/images/arpa.jpg",
+    audio: "/assets/audio/arpa.mp3"
   },
   {
     name: "Maracas",
-    image: "https://images.unsplash.com/photo-1582294451006-2c1c91c06203?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
-    audio: "https://actions.google.com/sounds/v1/animals/cat_purr_close.ogg" // placeholder shake
+    image: "/assets/images/maracas.jpg",
+    audio: "/assets/audio/maracas.mp3"
   }
 ];
 
@@ -117,9 +117,11 @@ function initApp() {
     btn.id = `btn-${item.id}`;
     btn.style.setProperty('--stagger', index.toString()); // For staggered animation
 
-    // Content: Image + Label
+    // Content: Image + Label structured for perfect scaling
     btn.innerHTML = `
-      <img src="${item.image}" alt="${item.name}" class="btn-icon" loading="lazy" />
+      <div class="icon-container">
+        <img src="${item.image}" alt="${item.name}" class="btn-icon" loading="lazy" />
+      </div>
       <span class="btn-label">${item.name}</span>
     `;
 
