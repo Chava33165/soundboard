@@ -20,62 +20,62 @@ interface InstrumentData {
 const instruments: InstrumentData[] = [
   {
     name: "Guitarra Eléctrica",
-    image: "/assets/images/guitarra.webp",
+    image: "/assets/images/guitarra.gif",
     audio: "/assets/audio/guitarra.mp3"
   },
   {
     name: "Batería",
-    image: "/assets/images/bateria.jpg",
+    image: "/assets/images/bateria.gif",
     audio: "/assets/audio/bateria.mp3"
   },
   {
     name: "Piano",
-    image: "/assets/images/piano.avif",
+    image: "/assets/images/piano.gif",
     audio: "/assets/audio/piano.mp3"
   },
   {
     name: "Violín",
-    image: "/assets/images/violin.webp",
+    image: "/assets/images/violin.gif",
     audio: "/assets/audio/violin.mp3"
   },
   {
     name: "Trompeta",
-    image: "/assets/images/trompeta.jpeg",
+    image: "/assets/images/trompeta.gif",
     audio: "/assets/audio/trompeta.mp3"
   },
   {
     name: "Saxofón",
-    image: "/assets/images/saxofon.jpeg",
+    image: "/assets/images/saxofon.gif",
     audio: "/assets/audio/saxofon.mp3"
   },
   {
     name: "Flauta",
-    image: "/assets/images/flauta.jpg",
+    image: "/assets/images/flauta.gif",
     audio: "/assets/audio/flauta.mp3"
   },
   {
     name: "Bajo",
-    image: "/assets/images/bajo.jpg",
+    image: "/assets/images/bajo.gif",
     audio: "/assets/audio/bajo.mp3"
   },
   {
     name: "Sintetizador",
-    image: "/assets/images/sintetizador.jpeg",
+    image: "/assets/images/sintetizador.gif",
     audio: "/assets/audio/sintetizador.mp3"
   },
   {
     name: "Pandero",
-    image: "/assets/images/pandero.jpeg",
+    image: "/assets/images/pandero.gif",
     audio: "/assets/audio/pandero.mp3"
   },
   {
     name: "Arpa",
-    image: "/assets/images/arpa.jpeg",
+    image: "/assets/images/arpa.gif",
     audio: "/assets/audio/arpa.mp3"
   },
   {
     name: "Maracas",
-    image: "/assets/images/maracas.webp",
+    image: "/assets/images/maracas.gif",
     audio: "/assets/audio/maracas.mp3"
   }
 ];
